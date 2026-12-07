@@ -13,6 +13,25 @@
   const img = (src, cls) => src ? `<img class="${cls}" src="${esc(src)}" alt="" loading="eager">` : `<div class="${cls} ph" aria-hidden="true"></div>`;
   const attrs = (s, extra = "") => `id="${s.id}" data-dwell="${s.dwell || 4}" data-acc="${s.accent || "blue"}" ${extra}`;
   const FROM = ["up", "left", "right", "zoom"];
+  const RAR = ["normal", "magic", "rare", "unique", "gem", "currency"];
+  const divider = '<div class="divider" aria-hidden="true"></div>';
+  /* 게임 아이템 툴팁 모양: 제목줄(3조각) + 속성 + 옵션. it = {name, base|sub, rarity, props:[[이름,값]], mods:[…], flavor, image, frame} */
+  const tip = (it, o = {}) => {
+    const r = RAR.includes(it.rarity) ? it.rarity : (o.rarity || "unique");
+    const dbl = r === "rare" || r === "unique";
+    const base = it.base ?? it.sub ?? "";
+    const props = (it.props || []).map((p) => `<p class="tp"><span>${esc(p[0])}</span> <b>${esc(p[1])}</b></p>`).join("");
+    const mods = (it.mods || []).map((m) => `<p class="tm">${esc(m)}</p>`).join("");
+    const body = props || mods || it.flavor ? `${props}${props && mods ? `<i class="tsep"></i>` : ""}${mods}${it.flavor ? `<p class="tf">${esc(it.flavor)}</p>` : ""}` : `<p class="tm">${esc(it.sub || "")}</p>`;
+    return `<div class="tip r-${r}${dbl ? " dbl" : ""}">
+      <div class="tip-h"><i class="hl"></i><div class="hm"><b>${esc(it.name || it.title)}</b>${dbl && base ? `<span>${esc(base)}</span>` : ""}</div><i class="hr"></i></div>
+      <div class="tip-b">${o.noimg ? "" : `<div class="tip-icon">${nodeIcon(it)}</div>`}${body}</div>
+    </div>`;
+  };
+  const nodeIcon = (it) => `<div class="node f-${it.frame || "node1"}">${it.image ? `<img src="${esc(it.image)}" alt="">` : `<span class="ph-i"></span>`}</div>`;
+
+  /* 인벤토리 패널(970×754) 안 슬롯 위치 x,y,w,h */
+  const SLOT = { weapon1: [104, 80, 152, 308], weapon2: [716, 80, 152, 308], helm: [408, 60, 152, 152], body: [408, 236, 152, 228], amulet: [600, 216, 76, 76], ring1: [296, 316, 72, 72], ring2: [600, 316, 76, 72], gloves: [216, 412, 152, 152], boots: [600, 412, 152, 152], belt: [408, 488, 152, 76] };
 
   const R = {
     hero: (s) => `
@@ -21,18 +40,18 @@
           <p class="eyebrow">${esc(s.eyebrow)}</p>
           <h1>${esc(s.title)}</h1>
           <p class="lead">${esc(s.subtitle)}</p>
-          ${img(s.image, "hero-img")}
+          <div class="hero-frame"><div class="hero-win">${s.image ? `<img src="${esc(s.image)}" alt="">` : `<div class="ph-win"></div>`}</div></div>
         </div>
       </section>`,
 
     marquee: (s) => {
       const row = (items, dir) => `<div class="mq-row ${dir}"><div class="mq-track">${[...items, ...items, ...items, ...items].map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>`;
-      return `<section class="sec marquee" ${attrs(s)}>${s.title ? `<h2 class="reveal">${esc(s.title)}</h2>` : ""}${row(s.rows[0], "fwd")}${row(s.rows[1] || s.rows[0], "rev")}</section>`;
+      return `<section class="sec marquee" ${attrs(s)}>${s.title ? `<h2 class="reveal">${esc(s.title)}</h2>${divider}` : ""}${row(s.rows[0], "fwd")}${row(s.rows[1] || s.rows[0], "rev")}</section>`;
     },
 
     statband: (s) => `
       <section class="sec band" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         <div class="stats">
           ${s.stats.map((t, i) => `<div class="stat reveal" style="--d:${i * 120}ms"><div class="num" data-to="${t.value}">0</div><span class="unit">${esc(t.unit)}</span><p>${esc(t.label)}</p></div>`).join("")}
         </div>
@@ -40,24 +59,24 @@
 
     bars: (s) => `
       <section class="sec bars" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         <div class="bar-list">
-          ${s.items.map((b, i) => `<div class="bar reveal" style="--d:${i * 110}ms"><div class="bar-head"><span>${esc(b.label)}</span><b>${esc(b.text ?? b.value + "%")}</b></div><div class="bar-bg"><i style="--v:${b.value}%"></i></div></div>`).join("")}
+          ${s.items.map((b, i) => `<div class="bar reveal" style="--d:${i * 110}ms;--bc:${b.color || "var(--acc)"}"><div class="bar-head"><span>${esc(b.label)}</span><b>${esc(b.text ?? b.value + "%")}</b></div><div class="bar-bg"><i style="--v:${b.value}%"></i></div></div>`).join("")}
         </div>
       </section>`,
 
     cards: (s) => `
       <section class="sec cards" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         ${s.subtitle ? `<p class="lead reveal">${esc(s.subtitle)}</p>` : ""}
         <div class="grid">
-          ${s.items.map((it, i) => `<article class="card reveal from-${FROM[i % 4]}" style="--d:${i * 90}ms">${img(it.image, "card-img")}<h3>${esc(it.name)}</h3><p>${esc(it.sub)}</p></article>`).join("")}
+          ${s.items.map((it, i) => `<article class="card reveal from-${FROM[i % 4]}" style="--d:${i * 90}ms">${tip(it, { rarity: s.rarity })}</article>`).join("")}
         </div>
       </section>`,
 
     bento: (s) => `
       <section class="sec bento" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         <div class="bento-grid">
           ${s.items.map((it, i) => `<article class="tile t-${it.size || "sm"} reveal from-${FROM[(i + 1) % 4]}" style="--d:${i * 80}ms">${img(it.image, "tile-img")}<div class="tile-txt"><h3>${esc(it.name)}</h3><p>${esc(it.sub)}</p></div></article>`).join("")}
         </div>
@@ -93,7 +112,7 @@
           <h2 class="pin-title">${esc(s.title)}</h2>
           <div class="tl">
             <div class="tl-line"><i></i></div>
-            ${s.items.map((it, i) => `<div class="tl-item ${i % 2 ? "r" : "l"}"><time>${esc(it.time)}</time><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></div>`).join("")}
+            ${s.items.map((it, i) => `<div class="tl-item ${i % 2 ? "r" : "l"}"><i class="tl-node"></i><time>${esc(it.time)}</time><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></div>`).join("")}
           </div>
         </div>
       </section>`,
@@ -108,7 +127,7 @@
         <div class="pin-sticky">
           <h2 class="pin-title">${esc(s.title)}</h2>
           <div class="hs-track">
-            ${s.items.map((it, i) => `<article class="hs-card">${img(it.image, "hs-img")}<span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(it.name)}</h3><p>${esc(it.sub)}</p></article>`).join("")}
+            ${s.items.map((it, i) => `<article class="hs-card"><span class="hs-no">${String(i + 1).padStart(2, "0")}</span>${tip(it, { rarity: s.rarity })}</article>`).join("")}
           </div>
         </div>
       </section>`,
@@ -134,18 +153,32 @@
         </div>
       </section>`,
 
+    equip: (s) => `
+      <section class="sec pin equip" ${attrs(s, `data-pin="discrete" data-n="${s.items.length}" style="--screens:${s.items.length + 1}"`)}>
+        <div class="pin-sticky">
+          <div class="eq-panel">
+            <img class="eq-bg" src="assets/ui/inventory.webp" alt="">
+            ${s.items.map((it, i) => { const sl = SLOT[it.slot] || SLOT.helm; return `<div class="eq-slot${i === 0 ? " on" : ""} r-${it.rarity || "unique"}" style="left:${sl[0] / 9.7}%;top:${sl[1] / 7.54}%;width:${sl[2] / 9.7}%;height:${sl[3] / 7.54}%">${it.image ? `<img src="${esc(it.image)}" alt="">` : `<span>${esc(it.slotLabel || it.slot || "")}</span>`}</div>`; }).join("")}
+          </div>
+          <div class="eq-tips">
+            <h2 class="eq-title">${esc(s.title)}</h2>
+            <div class="eq-stack">${s.items.map((it, i) => `<div class="eq-tip${i === 0 ? " on" : ""}">${tip(it, { noimg: true })}</div>`).join("")}</div>
+          </div>
+        </div>
+      </section>`,
+
     text: (s) => `
       <section class="sec bigtext" ${attrs(s)}><p class="reveal from-zoom">${esc(s.text)}</p></section>`,
 
     specs: (s) => `
       <section class="sec specs" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         <dl>${s.rows.map((r, i) => `<div class="reveal from-${i % 2 ? "right" : "left"}" style="--d:${i * 70}ms"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl>
       </section>`,
 
     ending: (s) => `
       <section class="sec ending" ${attrs(s)}>
-        <h2 class="reveal">${esc(s.title)}</h2>
+        <h2 class="reveal">${esc(s.title)}</h2>${divider}
         <p class="lead reveal">${esc(s.subtitle)}</p>
       </section>`
   };
@@ -178,6 +211,11 @@
     timeline(sec, p) {
       const n = +sec.dataset.n; sec.querySelector(".tl-line i").style.transform = `scaleY(${clamp(p * 1.05)})`;
       sec.querySelectorAll(".tl-item").forEach((e, k) => e.classList.toggle("on", p >= (k + 0.2) / n));
+    },
+    equip(sec, p) {
+      const i = Math.min(+sec.dataset.n - 1, Math.floor(p * +sec.dataset.n));
+      sec.querySelectorAll(".eq-slot").forEach((e, k) => e.classList.toggle("on", k === i));
+      sec.querySelectorAll(".eq-tip").forEach((e, k) => e.classList.toggle("on", k === i));
     },
     wordlight(sec, p) {
       const w = sec.querySelectorAll("span"), c = clamp((p - 0.05) / 0.8) * w.length;
