@@ -11,7 +11,7 @@
   let speed = +q.get("speed") || 1, mode = q.get("mode") === "continuous" ? "continuous" : "chapters";
   let running = false, token = 0;
   sel.value = mode; rng.value = speed; out.textContent = speed.toFixed(1) + "×";
-  if (q.get("rec") === "1") hud.classList.add("hidden");
+  if (q.get("rec") === "1") { hud.classList.add("hidden"); document.body.classList.add("rec"); }
 
   const sleep = (ms, t) => new Promise((res) => { const id = setTimeout(res, ms / speed); const chk = setInterval(() => { if (t !== token) { clearTimeout(id); clearInterval(chk); res(); } }, 50); setTimeout(() => clearInterval(chk), ms / speed + 60); });
   const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
@@ -37,12 +37,12 @@
       const top = Math.min(maxY(), s.getBoundingClientRect().top + scrollY);
       await glide(top, 1800, t);
       const dwell = (+s.dataset.dwell || 4) * 1000;
-      if (s.classList.contains("steps")) {
-        // sticky 구간: 단계 수만큼 나눠 천천히 내려가며 각 단계에 머문다
-        const n = +s.dataset.n, span = s.offsetHeight - innerHeight;
+      if (s.classList.contains("pin")) {
+        // 고정 구간: 단계(또는 진행도 구간)마다 천천히 내려가며 머문다
+        const n = +s.dataset.n, span = s.offsetHeight - innerHeight, prog = s.dataset.pin === "progressive";
         for (let i = 0; i < n; i++) {
-          const y = top + span * ((i + 0.5) / n);
-          await glide(y, 1400, t); await sleep(dwell, t);
+          const f = prog ? (i + 1) / n * 0.97 : (i + 0.5) / n;
+          await glide(top + span * f, prog ? 2400 : 1400, t); await sleep(prog && i < n - 1 ? dwell * 0.4 : dwell, t);
         }
         await glide(top + span, 800, t);
       } else await sleep(dwell, t);
