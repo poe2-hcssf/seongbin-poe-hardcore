@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REA — Apple Mac Studio 제품 상세 페이지 분석</title>
+<style>
+:root{--fg:#1d1d1f;--mut:#6e6e73;--bg:#f5f5f7;--line:#d2d2d7;--blue:#0071e3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--fg);background:#fff}
+main{max-width:980px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:40px;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;margin:56px 0 12px;letter-spacing:-.01em;padding-top:24px;border-top:1px solid var(--line)}h3{font-size:18px;margin:26px 0 6px}
+p,li{color:#333}.mut{color:var(--mut)}code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg);font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#e8f2ff;color:var(--blue)}
+.box{background:var(--bg);border-radius:16px;padding:18px 22px;margin:16px 0}
+.bar{height:14px;background:#0071e3;border-radius:3px}.row{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font-size:14px;margin:5px 0}
+</style></head><body><main>
+<h1>REA — Apple Mac Studio 제품 상세 페이지</h1>
+<p class="mut">분석일 2026-12-08 · 대상 <code>apple.com/kr/mac-studio/</code> · 목적: 내 빌드 상세 페이지(seongbin-poe-hardcore)에 가져올 연출 문법 추출.<br>
+참고: <code>apple.com/kr/mac-pro/</code>는 이제 <code>/kr/mac/</code>로 되돌려지고 Mac 라인업에도 Mac Pro가 없어서, 같은 프로용 데스크톱인 Mac Studio를 봤다. 시청 시 뷰포트 1444×768 기준 수치.</p>
+
+<h2>1. 한눈에: 페이지의 호흡</h2>
+<p>전체 길이 35,969px = 화면 약 46.8장. 섹션마다 "긴 연출 구간(고정) → 짧은 정보 구간(벤토)"을 번갈아 둔다.</p>
+<div>
+<div class="row"><span>히어로</span><div class="bar" style="width:100%"></div><span>4.7장</span></div>
+<div class="row"><span>성능(M5 Max/Ultra)</span><div class="bar" style="width:100%"></div><span>9.1장</span></div>
+<div class="row"><span>AI</span><div class="bar" style="width:52%"></div><span>4.8장</span></div>
+<div class="row"><span>디자인</span><div class="bar" style="width:54%"></div><span>4.9장</span></div>
+<div class="row"><span>포트·연결성</span><div class="bar" style="width:75%"></div><span>6.8장</span></div>
+<div class="row"><span>디스플레이</span><div class="bar" style="width:31%"></div><span>2.8장</span></div>
+<div class="row"><span>액세서리·macOS·업그레이드</span><div class="bar" style="width:46%"></div><span>4.5장</span></div>
+<div class="row"><span>AR·환경·가치관</span><div class="bar" style="width:55%"></div><span>5.6장</span></div>
+</div>
+<p>배경은 <code>#fff</code>와 <code>#fafafa</code>를 번갈아 쓰고, 성능(칩) 구간과 포트 구간에서만 어둡게 바뀐다. 한 화면 안에 넣는 메시지는 보통 하나다.</p>
+
+<h2>2. 핵심 기법 6가지 (실측)</h2>
+<table>
+<tr><th>#</th><th>기법</th><th>어떻게 되어 있나(측정값)</th><th>우리 사이트</th></tr>
+<tr><td>1</td><td><b>sticky 컨테이너</b></td><td><code>.sticky-container</code>(높이 N×화면) 안에 <code>.sticky-element</code>(1화면)이 <code>top:0</code>으로 붙는다. 히어로 영상: 컨테이너 2304px(=3장), 요소 768px. 성능 히어로: 컨테이너 1464px, 요소 1232px.</td><td><span class="tag">있음</span> <code>.pin</code>과 같은 원리</td></tr>
+<tr><td>2</td><td><b>이미지 시퀀스 스크럽</b></td><td>히어로에 <code>&lt;canvas&gt;</code> 2개. 영상이 아니라 프레임 이미지를 스크롤 위치에 맞춰 그려서 제품(앞면→뒷면)이 돌아간다. 제목·가격은 그대로 고정.</td><td><span class="tag" style="background:#ffeceb;color:#d70015">없음</span></td></tr>
+<tr><td>3</td><td><b>transform 스크럽</b></td><td>칩 canvas가 <code>scale 1 → 2.71</code>, <code>translateY -133 → -194</code>로 커지며 칩 속으로 들어가는 느낌. 같은 구간에 소제목은 <code>opacity 0→1</code>, <code>translateY 50→0</code>. width/height가 아니라 transform만 바꾼다(성능).</td><td>비슷함 <code>zoomhero</code>는 width/height 변경 → transform으로 바꾸면 더 부드럽다</td></tr>
+<tr><td>4</td><td><b>줄 단위 순차 등장</b></td><td>영상 배경 위에 성능 수치 줄이 왼쪽 세로 막대(▏)를 달고 하나씩 올라온다.</td><td>부분 <code>wordlight</code>·<code>timeline</code></td></tr>
+<tr><td>5</td><td><b>주석선 도해</b></td><td>투명 제품 단면 위에 치수선(19.7cm, 9.5cm)을 그려 넣는다. 설명을 글 대신 도형으로.</td><td><span class="tag" style="background:#ffeceb;color:#d70015">없음</span></td></tr>
+<tr><td>6</td><td><b>둥근 벤토 카드</b></td><td>회색 바탕(<code>#f5f5f7</code>) 위 반경 약 28px 카드. 카드마다 글 한 덩어리 + 이미지 하나. 포트 구간은 sticky 제목 아래 카드 안에서 항목이 바뀐다.</td><td>있음 <code>bento</code>(PoE 프레임)</td></tr>
+</table>
+
+<h2>3. 타이포그래피 문법</h2>
+<table>
+<tr><th>역할</th><th>크기/굵기</th><th>색</th></tr>
+<tr><td>눈썹(eyebrow)</td><td>21px / 600 / 자간 +0.231px</td><td>#1d1d1f</td></tr>
+<tr><td>히어로 큰 제목</td><td>크게(별도 클래스) / 700 / 줄 사이 촘촘</td><td>#1d1d1f</td></tr>
+<tr><td>섹션 제목(headline)</td><td>40~48px / 700 / 행간 1.19</td><td>#1d1d1f</td></tr>
+<tr><td>섹션 부연(copy)</td><td>21px / 600 / 행간 1.29</td><td><b>#86868b</b> (회색)</td></tr>
+<tr><td>글꼴</td><td colspan="2">SF Pro KR → SF Pro Display/Text → Apple Gothic</td></tr>
+</table>
+<p>패턴: <b>눈썹(짧은 이름) → 큰 제목 → 회색 부연</b> 세 줄 묶음이 모든 섹션 첫머리에 반복된다. 제목은 굵고 짧게, 설명은 회색으로 물러난다. 숫자·고유명사는 제목에서 크게 강조.</p>
+
+<h2>4. 모션 문법</h2>
+<ul>
+<li>이징은 대부분 <code>cubic-bezier(0.4, 0, 0.6, 1)</code>, 보조로 <code>(0.25, 0.1, 0.3, 1)</code>. 튕김(spring) 없이 부드러운 감속만.</li>
+<li>스크롤 연동 그룹이 23개(<code>data-anim-scroll-group</code>), 섹션·하위 섹션 이름으로 나뉜다. 키프레임은 속성이 아니라 JS에서 정의.</li>
+<li>이미지는 <code>data-anim-lazy-image</code>로 지연 로드, <code>&lt;picture&gt;</code> 하나에 source 15개(화면 크기·2x).</li>
+<li>상단 로컬 내비: 제품명 + 링크 3~4개 + 파란 CTA(<code>#0071e3</code>) 고정. 글로벌 내비는 스크롤하면 사라짐.</li>
+</ul>
+
+<h2>5. 우리 사이트와의 차이 → 가져올 것</h2>
+<table>
+<tr><th>우선</th><th>가져올 것</th><th>이유 / 구현</th></tr>
+<tr><td>1</td><td><b>이미지 시퀀스 스크럽 히어로</b></td><td>가장 큰 차이. 스킬 콤보 영상을 프레임 이미지로 뽑아 스크롤에 맞춰 재생 → 영상 속 장면이 "페이지가 돌아가듯" 나옴. 녹화에도 최적. ffmpeg로 프레임 추출 + canvas 스크럽(<code>type: "sequence"</code>).</td></tr>
+<tr><td>2</td><td><b>눈썹-제목-회색 부연 3줄 문법 통일</b></td><td>지금은 섹션마다 제목만. <code>eyebrow</code>·<code>subtitle</code>을 모든 섹션 공통 필드로.</td></tr>
+<tr><td>3</td><td><b>transform 기반 줌</b></td><td><code>zoomhero</code>의 width/height를 scale/translate로 교체해 끊김 제거.</td></tr>
+<tr><td>4</td><td><b>줄 순차 + 세로 막대 수치 목록</b></td><td>빌드 핵심 수치("최대 생명력 …")를 영상 배경 위에 줄 단위로. <code>type: "statlines"</code>.</td></tr>
+<tr><td>5</td><td><b>주석선 도해</b></td><td>장비창·스킬 트리 이미지 위에 선과 라벨을 그려 설명. <code>type: "callout"</code> (SVG 선이 스크롤로 그려짐).</td></tr>
+<tr><td>6</td><td><b>이징 통일</b></td><td>지금 쓰는 <code>(.2,.7,.2,1)</code> 외에 Apple 곡선 <code>(0.4,0,0.6,1)</code>을 스크럽용으로.</td></tr>
+<tr><td>7</td><td><b>배경 리듬</b></td><td>PoE 스킨 안에서도 밝은 면(양피지색)·어두운 면을 번갈아 길이 호흡을 줌(선택).</td></tr>
+</table>
+
+<h2>6. 하지 않을 것</h2>
+<ul><li>Apple 이미지·문구·로고·상품명은 쓰지 않는다. 가져오는 것은 구조와 연출 원리뿐.</li>
+<li>밝은 흰 배경은 PoE 스킨과 충돌하므로 그대로 따라하지 않는다.</li></ul>
+<p class="mut">측정은 로그인 없이 공개 페이지의 화면과 DOM/계산된 스타일만 읽었다. 키프레임 정확값은 JS 내부라 눈으로 확인한 구간만 수치화했다.</p>
+</main></body></html>
