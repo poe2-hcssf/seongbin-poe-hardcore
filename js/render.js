@@ -6,8 +6,8 @@
 (function () {
   const B = window.BUILD;
   const app = document.getElementById("app");
-  document.getElementById("navTitle").textContent = B.siteTitle;
-  document.title = B.siteTitle + " — 빌드 상세 페이지";
+  document.getElementById("navTitle").textContent = "← " + B.siteTitle;
+  document.title = (B.title ? B.title + " · " : "") + B.siteTitle;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const img = (src, cls) => src ? `<img class="${cls}" src="${esc(src)}" alt="" loading="eager">` : `<div class="${cls} ph" aria-hidden="true"></div>`;
@@ -157,7 +157,7 @@
       <section class="sec pin equip" ${attrs(s, `data-pin="discrete" data-n="${s.items.length}" style="--screens:${s.items.length + 1}"`)}>
         <div class="pin-sticky">
           <div class="eq-panel">
-            <img class="eq-bg" src="assets/ui/inventory.webp" alt="">
+            <img class="eq-bg" src="${window.ROOT || ""}assets/ui/inventory.webp" alt="">
             ${s.items.map((it, i) => { const sl = SLOT[it.slot] || SLOT.helm; return `<div class="eq-slot${i === 0 ? " on" : ""} r-${it.rarity || "unique"}" style="left:${sl[0] / 9.7}%;top:${sl[1] / 7.54}%;width:${sl[2] / 9.7}%;height:${sl[3] / 7.54}%">${it.image ? `<img src="${esc(it.image)}" alt="">` : `<span>${esc(it.slotLabel || it.slot || "")}</span>`}</div>`; }).join("")}
           </div>
           <div class="eq-tips">

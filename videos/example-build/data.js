@@ -28,6 +28,7 @@
  */
 window.BUILD = {
   siteTitle: "성빈 PoE 하드코어",
+  title: "예시 빌드 상세 페이지",
   sections: [
     { id: "intro", nav: "소개", type: "hero", dwell: 5, accent: "gold",
       eyebrow: "예시 · 하드코어 빌드", title: "빌드 이름", subtitle: "한 줄로 말하는 이 빌드의 핵심.", image: "" },
