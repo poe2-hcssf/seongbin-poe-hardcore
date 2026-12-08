@@ -254,7 +254,12 @@
     let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.5) cur = i; });
     navA.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + secs[cur]?.id));
     document.body.dataset.acc = secs[cur]?.dataset.acc || "blue";
-    document.getElementById("nav").classList.toggle("solid", y > 40);
+    const nav = document.getElementById("nav");
+    nav.classList.toggle("solid", y > 40);
+    /* 아래로 내리는 중에는 상단바가 위로 올라가고, 위로 올리면 다시 내려온다(맨 위에서는 항상 보임) */
+    const dy = y - (onScroll.last ?? y);
+    if (y < 60) nav.classList.remove("hide"); else if (dy > 4) nav.classList.add("hide"); else if (dy < -4) nav.classList.remove("hide");
+    onScroll.last = y;
     if (bar) bar.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - vh))})`;
   }
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();

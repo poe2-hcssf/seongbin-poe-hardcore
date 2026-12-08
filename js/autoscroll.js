@@ -11,6 +11,7 @@
   let speed = +q.get("speed") || 1, mode = q.get("mode") === "continuous" ? "continuous" : "chapters";
   let running = false, token = 0;
   sel.value = mode; rng.value = speed; out.textContent = speed.toFixed(1) + "×";
+  if (q.get("autoplay") === "1") document.body.classList.add("nonav"); // 자동 녹화는 상단바 없이 시작
   if (q.get("rec") === "1") { hud.classList.add("hidden"); document.body.classList.add("rec"); }
 
   const sleep = (ms, t) => new Promise((res) => { const id = setTimeout(res, ms / speed); const chk = setInterval(() => { if (t !== token) { clearTimeout(id); clearInterval(chk); res(); } }, 50); setTimeout(() => clearInterval(chk), ms / speed + 60); });
