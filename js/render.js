@@ -13,22 +13,7 @@
   const img = (src, cls) => src ? `<img class="${cls}" src="${esc(src)}" alt="" loading="eager">` : `<div class="${cls} ph" aria-hidden="true"></div>`;
   const attrs = (s, extra = "") => `id="${s.id}" data-dwell="${s.dwell || 4}" data-acc="${s.accent || "blue"}" ${extra}`;
   const FROM = ["up", "left", "right", "zoom"];
-  const RAR = ["normal", "magic", "rare", "unique", "gem", "currency"];
-  const divider = '<div class="divider" aria-hidden="true"></div>';
-  /* 게임 아이템 툴팁 모양: 제목줄(3조각) + 속성 + 옵션. it = {name, base|sub, rarity, props:[[이름,값]], mods:[…], flavor, image, frame} */
-  const tip = (it, o = {}) => {
-    const r = RAR.includes(it.rarity) ? it.rarity : (o.rarity || "unique");
-    const dbl = r === "rare" || r === "unique";
-    const base = it.base ?? it.sub ?? "";
-    const props = (it.props || []).map((p) => `<p class="tp"><span>${esc(p[0])}</span> <b>${esc(p[1])}</b></p>`).join("");
-    const mods = (it.mods || []).map((m) => `<p class="tm">${esc(m)}</p>`).join("");
-    const body = props || mods || it.flavor ? `${props}${props && mods ? `<i class="tsep"></i>` : ""}${mods}${it.flavor ? `<p class="tf">${esc(it.flavor)}</p>` : ""}` : `<p class="tm">${esc(it.sub || "")}</p>`;
-    return `<div class="tip r-${r}${dbl ? " dbl" : ""}">
-      <div class="tip-h"><i class="hl"></i><div class="hm"><b>${esc(it.name || it.title)}</b>${dbl && base ? `<span>${esc(base)}</span>` : ""}</div><i class="hr"></i></div>
-      <div class="tip-b">${o.noimg ? "" : `<div class="tip-icon">${nodeIcon(it)}</div>`}${body}</div>
-    </div>`;
-  };
-  const nodeIcon = (it) => `<div class="node f-${it.frame || "node1"}">${it.image ? `<img src="${esc(it.image)}" alt="">` : `<span class="ph-i"></span>`}</div>`;
+  const { RAR, divider, tip, nodeIcon } = window.UI;
 
   /* 인벤토리 패널(970×754) 안 슬롯 위치 x,y,w,h */
   const SLOT = { weapon1: [104, 80, 152, 308], weapon2: [716, 80, 152, 308], helm: [408, 60, 152, 152], body: [408, 236, 152, 228], amulet: [600, 216, 76, 76], ring1: [296, 316, 72, 72], ring2: [600, 316, 76, 72], gloves: [216, 412, 152, 152], boots: [600, 412, 152, 152], belt: [408, 488, 152, 76] };
@@ -184,7 +169,7 @@
   };
 
   app.innerHTML = B.sections.map((s) => (R[s.type] || (() => ""))(s)).join("");
-  document.getElementById("navLinks").innerHTML = B.sections.filter((s) => s.nav).map((s) => `<a href="#${s.id}">${esc(s.nav)}</a>`).join("");
+  document.getElementById("navLinks").innerHTML = B.sections.filter((s) => s.nav).map((s) => `<a href="#${s.id}">${esc(s.nav)}</a>`).join("") + `<a class="ds-link" href="${window.ROOT || ""}design-system/">디자인 시스템</a>`;
 
   /* 등장 */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); countUp(e.target); } }), { threshold: 0.22 });

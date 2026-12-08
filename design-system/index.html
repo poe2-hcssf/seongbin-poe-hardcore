@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 · 성빈 PoE 하드코어</title>
+<meta name="description" content="성빈 PoE 하드코어 디자인 시스템: 토큰, 컴포넌트, 섹션 패턴, 모션 규칙">
+<link rel="icon" href="../assets/ui/node2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/poe.css">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/ds.css">
+</head>
+<body class="home ds">
+<header class="top">
+  <a class="brand" href="../"><i class="brand-mark"></i><b>성빈 PoE 하드코어</b></a>
+  <span class="ds-title">디자인 시스템 <em id="ver"></em></span>
+  <a class="top-r" href="../">← 영상 목록</a>
+</header>
+
+<div class="ds-wrap">
+  <aside class="toc" id="toc"></aside>
+  <main class="ds-main" id="main">
+
+    <section id="intro" data-toc="개요">
+      <p class="kicker">Design System</p>
+      <h1>한 번 정하고, 계속 같은 모양으로.</h1>
+      <p class="lead">빌드 가이드를 볼 때 "누구의 가이드인지" 한눈에 알아보게 하는 규칙 모음입니다. 모든 페이지는 아래 토큰·컴포넌트·패턴만 씁니다. 새 모양이 필요하면 <b>먼저 여기에 추가</b>하고 승인된 뒤에 영상 페이지에서 씁니다.</p>
+      <div class="cards3">
+        <div class="note"><b>구조는 Apple, 피부는 PoE</b><p>섹션 구성·스크롤 연출·타이포 위계는 Apple 제품 상세 페이지의 문법을, 시각 언어(프레임·등급색·글꼴)는 게임 UI를 따릅니다.</p></div>
+        <div class="note"><b>스크롤의 순수 함수</b><p>모든 연출은 스크롤 위치의 함수여야 합니다. 그래야 시간(대본)을 스크롤로 바꿔 프레임 단위로 똑같이 녹화할 수 있습니다.</p></div>
+        <div class="note"><b>비공식 팬 콘텐츠</b><p>공식 사이트의 로고·머리글·문구를 쓰지 않고, 푸터에 "GGG와 무관"을 항상 둡니다. 게임 UI 이미지의 권리는 GGG에 있습니다.</p></div>
+      </div>
+    </section>
+
+    <section id="color" data-toc="색">
+      <h2>색 토큰</h2><p class="sub">값은 <code>css/tokens.css</code>에서 그대로 읽습니다. 클릭하면 변수 이름이 복사됩니다.</p>
+      <h3>면과 글자</h3><div class="sw-grid" id="sw-base"></div>
+      <h3>아이템 등급색 <span class="mut">게임 툴팁과 같은 색</span></h3><div class="sw-grid" id="sw-rarity"></div>
+      <h3>섹션 강조색 <span class="mut">섹션에 <code>accent</code>를 주면 <code>--acc</code>·<code>--acc2</code>가 바뀝니다</span></h3><div class="sw-grid" id="sw-acc"></div>
+      <h3>시스템 컬러 <span class="mut">영상 모션 그래픽·경고 전용. 페이지 본문에는 쓰지 않음</span></h3><div class="sw-grid" id="sw-sys"></div>
+      <div class="rule"><b>규칙</b> 본문 글자는 <code>--fg</code>, 부연은 <code>--mut</code>, 제목은 <code>--gold</code>. 등급색은 아이템 이름에만. 빨강은 경고·위험(혼돈 저항 등)에만.</div>
+    </section>
+
+    <section id="type" data-toc="글꼴">
+      <h2>글꼴과 위계</h2>
+      <p class="sub">영어 <b>Fontin</b>(게임과 같은 글꼴), 한글 <b>Noto Serif KR</b>. 제목·이름은 Fontin SmallCaps, 본문은 Fontin.</p>
+      <table class="spec">
+        <tr><th>역할</th><th>견본</th><th>규칙</th></tr>
+        <tr><td>eyebrow</td><td><span class="eyebrow">듀얼리스트 캠페인</span></td><td>짧은 이름 1~2단어, 자간 .18em, <code>--gold2</code></td></tr>
+        <tr><td>h1</td><td><span class="s-h1">스킬 콤보</span></td><td>금색 그라디언트, clamp(56px, 11vw, 168px), SmallCaps</td></tr>
+        <tr><td>h2</td><td><span class="s-h2">핵심 스킬</span></td><td>clamp(40px, 6.4vw, 96px), <code>--gold</code></td></tr>
+        <tr><td>h3 · 이름</td><td><span class="s-h3">Headhunter 유니크 갑옷</span></td><td>24px, SmallCaps</td></tr>
+        <tr><td>lead (회색 부연)</td><td><span class="s-lead">보스를 녹이는 국민 스킬 콤보.</span></td><td>clamp(20px, 2.6vw, 36px), <code>--mut</code></td></tr>
+        <tr><td>본문</td><td>변화 시점마다 순서와 이유까지 설명합니다.</td><td>16~18px, 행간 1.45~1.7</td></tr>
+        <tr><td>숫자 강조</td><td><span class="s-num">6,200</span></td><td>SmallCaps, 금색 그라디언트, 카운트업</td></tr>
+      </table>
+      <div class="rule"><b>3줄 문법</b> 모든 섹션 첫머리는 <b>eyebrow → 대조형 제목 → 회색 부연</b>. 제목은 굵고 짧게, 설명은 회색으로 물러납니다(Apple 분석 REA 참고).</div>
+    </section>
+
+    <section id="shape" data-toc="모서리·간격">
+      <h2>모서리 · 간격 · 프레임</h2>
+      <h3>모서리</h3><div class="demo-row" id="demo-radius"></div>
+      <h3>간격</h3><div class="demo-row" id="demo-space"></div>
+      <h3>게임 프레임 에셋 <span class="mut"><code>assets/ui/</code></span></h3>
+      <div class="frames">
+        <figure><img src="../assets/ui/node1.webp" alt=""><figcaption>node1<br>스킬 아이콘</figcaption></figure>
+        <figure><img src="../assets/ui/keystone.webp" alt=""><figcaption>keystone<br>핵심 패시브</figcaption></figure>
+        <figure><img src="../assets/ui/node2.webp" alt=""><figcaption>node2<br>타임라인·로고</figcaption></figure>
+        <figure><img src="../assets/ui/hidden.webp" alt=""><figcaption>hidden<br>숨은 노드</figcaption></figure>
+        <figure class="wide"><img src="../assets/ui/titlebar.webp" alt=""><figcaption>titlebar · 제목 아래 구분선</figcaption></figure>
+        <figure class="wide"><img src="../assets/ui/sep-unique.png" alt=""><figcaption>sep-* · 속성/옵션 구분선(등급별)</figcaption></figure>
+      </div>
+      <div class="rule"><b>규칙</b> 프레임은 장식이 아니라 "게임 안 UI"의 신호입니다. 카드·툴팁은 등급 제목줄, 이미지 패널은 modal 프레임, 아이콘은 node 프레임. 임의의 테두리를 새로 만들지 않습니다.</div>
+    </section>
+
+    <section id="motion" data-toc="모션">
+      <h2>모션 규칙</h2>
+      <table class="spec">
+        <tr><th>토큰</th><th>값</th><th>쓰임</th></tr>
+        <tr><td><code>--ease-std</code></td><td>cubic-bezier(.4, 0, .6, 1)</td><td>스크롤 연동·일반 전환(Apple 최다 사용 곡선)</td></tr>
+        <tr><td><code>--ease-out</code></td><td>cubic-bezier(.2, .7, .2, 1)</td><td>등장·패널 전환(끝이 부드럽게 멈춤)</td></tr>
+        <tr><td><code>--dur-fast / base / slow</code></td><td>.24s / .4s / .9s</td><td>버튼·호버 / 패널 / 등장</td></tr>
+      </table>
+      <div class="motion-demo"><button class="chip on" id="play-motion">▶ 등장 다시 보기</button>
+        <div class="mrow"><div class="mbox" data-e="std"></div><span>ease-std · 이동 40px</span></div>
+        <div class="mrow"><div class="mbox" data-e="out"></div><span>ease-out · 이동 40px</span></div></div>
+      <ul class="tight">
+        <li><b>등장은 짧게</b> 스크롤 160px(0.18장) 안에, 영상에서는 0.3~0.5초.</li>
+        <li><b>이동은 작게</b> 등장 translateY 27~50px, 수평 ±63px. 거의 안 움직이고 투명도만 바뀌는 느낌.</li>
+        <li><b>묶음은 동시, 나열은 간격</b> 눈썹·제목·부연은 동시, 항목은 160px(영상은 말하는 간격) 순차.</li>
+        <li><b>크기 변화는 transform만</b> width/height를 바꾸지 않습니다.</li>
+        <li><b>튕김(spring) 금지</b> 감속만 씁니다. <code>prefers-reduced-motion</code>은 존중합니다.</li>
+      </ul>
+    </section>
+
+    <section id="components" data-toc="컴포넌트">
+      <h2>컴포넌트</h2><p class="sub">실제 페이지가 쓰는 같은 마크업·같은 CSS입니다(<code>js/components.js</code>).</p>
+      <h3>아이템 툴팁 <span class="mut">등급 6종</span></h3>
+      <div class="tips" id="demo-tips"></div>
+      <h3>노드 프레임 아이콘</h3><div class="demo-row" id="demo-nodes"></div>
+      <h3>칩 · 버튼</h3><div class="demo-row" id="demo-chips"></div>
+      <h3>수치 막대 <span class="mut">저항별 색</span></h3>
+      <div class="sec bars" data-acc="orange" id="demo-bars"></div>
+      <h3>큰 숫자</h3>
+      <div class="sec band" id="demo-stat"></div>
+      <h3>영상 카드 <span class="mut">홈 격자</span></h3>
+      <div class="vgrid" id="demo-vcard"></div>
+    </section>
+
+    <section id="patterns" data-toc="섹션 패턴">
+      <h2>섹션 패턴 17종</h2><p class="sub">영상 페이지는 <code>data.js</code>의 <code>type</code>으로 고릅니다. 예시 보기는 예시 영상 페이지의 해당 위치로 이동합니다.</p>
+      <table class="spec" id="pattern-table"></table>
+    </section>
+
+    <section id="rules" data-toc="사용 규칙">
+      <h2>사용 규칙</h2>
+      <div class="two">
+        <div class="note ok"><b>이렇게</b><ul class="tight">
+          <li>섹션 첫머리는 eyebrow-제목-부연 3줄.</li>
+          <li>같은 종류의 항목은 같은 컴포넌트(스킬은 gem 툴팁, 장비는 equip 슬롯).</li>
+          <li>카드 너비는 통일하고 임의로 키우지 않기(카드 글자는 읽히지 않아도 됨, 시각적 쉼표).</li>
+          <li>영상 렌더에서는 요소를 자막 패널(4K y 1600~1940 / HD y 800~970) <b>위</b>에 두기.</li>
+          <li>한국어 카드는 영어와 같이(한/영 쌍), 영어는 CC·카드로만.</li>
+          <li>수치 주장에는 기준과 패치 버전(각주)을 붙이기. 미확인은 † 표시.</li>
+        </ul></div>
+        <div class="note no"><b>이렇게는 안 함</b><ul class="tight">
+          <li>공식 사이트의 로고·머리글·문구를 쓰거나 공식처럼 보이게 만들기.</li>
+          <li>Apple의 이미지·문구·상품명 복제(구조와 연출 원리만 참고).</li>
+          <li>토큰에 없는 색·모서리·곡선을 페이지에서 직접 쓰기.</li>
+          <li>시간 기반 전환으로 큰 연출 만들기(스크롤 연동이 아니면 프레임 렌더가 흔들림).</li>
+          <li>공개 레포에 게임 영상·남의 레퍼런스 프레임 올리기(로컬 전용 폴더에 둠).</li>
+          <li>회색 자리표시 도형으로 완성본을 내보내기(예시 데이터는 예시임을 표시).</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section id="manage" data-toc="관리">
+      <h2>관리 방법</h2>
+      <ol class="steps-list">
+        <li><b>값을 바꿀 땐 <code>css/tokens.css</code>만.</b> 색·글꼴·모서리·간격·모션 변수가 여기 모여 있어 모든 페이지가 같이 바뀝니다.</li>
+        <li><b>새 컴포넌트·섹션 패턴이 필요하면</b> ① 토큰으로 그릴 수 있는지 확인 → ② <code>js/components.js</code> 또는 <code>js/render.js</code>에 추가 → ③ <b>이 페이지에 데모와 규칙 추가</b> → ④ 예시 영상 페이지에 한 번 쓰고 확인 → ⑤ 아래 변경 기록에 한 줄.</li>
+        <li><b>영상 페이지는</b> 이 시스템 밖의 스타일을 쓰지 않습니다. 빠진 것이 있으면 영상을 만들다 말고 먼저 시스템에 추가합니다.</li>
+        <li><b>버전</b> 모양이 바뀌면 minor(0.x), 이름·구조가 깨지면 major를 올립니다. 현재 <span id="ver2"></span>.</li>
+      </ol>
+      <h3>변경 기록</h3>
+      <ul class="log" id="log"></ul>
+    </section>
+  </main>
+</div>
+<footer class="foot"><p>성빈 PoE 하드코어 · 비공식 팬 콘텐츠이며 Grinding Gear Games와 무관합니다.<br>Path of Exile과 게임 UI 이미지의 권리는 Grinding Gear Games에 있습니다.</p></footer>
+<script src="../js/components.js"></script>
+<script src="../js/ds.js"></script>
+</body>
+</html>
