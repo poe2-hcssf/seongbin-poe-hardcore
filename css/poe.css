@@ -1,3 +1,8 @@
+/* 글꼴: 영어 Fontin(게임과 같은 글꼴, assets/fonts), 한글 Noto Serif KR(구글 폰트, 설치돼 있으면 로컬 우선) */
+@font-face { font-family: "Fontin"; src: local("Fontin Regular"), local("Fontin"), url(../assets/fonts/Fontin-Regular.otf) format("opentype"); font-weight: 100 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fontin"; src: local("Fontin Bold"), url(../assets/fonts/Fontin-Bold.otf) format("opentype"); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fontin"; src: local("Fontin Italic"), url(../assets/fonts/Fontin-Italic.otf) format("opentype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Fontin SmallCaps"; src: local("Fontin SmallCaps"), url(../assets/fonts/Fontin-SmallCaps.otf) format("opentype"); font-weight: 100 900; font-style: normal; font-display: swap; }
 /* PoE2 게임 UI 스킨: 아이템 툴팁 제목줄, 패시브 노드 프레임, 장비창, 금속 장식 프레임. style.css 뒤에 불러와 덮어쓴다.
    비공식 팬 페이지이므로 공식 사이트 로고·머리글은 쓰지 않는다. */
 :root {
@@ -7,7 +12,8 @@
   --blue: #8f8fff; --cyan: #b9b9ff; --green: #1ba29b; --orange: #d98a45; --red: #e0402f; --purple: #b97fff; --pink: #e07acb;
   --c-normal: #c8c8c8; --c-magic: #8888ff; --c-rare: #ffff77; --c-unique: #d98a45; --c-gem: #1ba29b; --c-currency: #aa9e82;
   --acc: var(--gold);
-  --serif: "Fontin SmallCaps", "Fontin", "Palatino", "Palatino Linotype", "Book Antiqua", Georgia, "Apple SD Gothic Neo", serif;
+  --serif: "Fontin SmallCaps", "Noto Serif KR", serif;
+  --font: "Fontin", "Noto Serif KR", serif;
 }
 [data-acc="gold"] { --acc: #e8c872; --acc2: #f6e3a8; }
 [data-acc="blue"] { --acc: #8f8fff; --acc2: #c4c4ff; }
@@ -17,7 +23,8 @@
 [data-acc="purple"] { --acc: #b97fff; --acc2: #dfc2ff; }
 [data-acc="pink"] { --acc: #e07acb; --acc2: #f5b6e8; }
 
-html, body { background: var(--bg); }
+html, body { background: var(--bg); font-family: var(--font); }
+button, select, input { font-family: inherit; }
 body { background: radial-gradient(ellipse at 50% 0%, #17110a 0%, var(--bg) 60%) fixed; }
 h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; color: var(--gold); text-shadow: 0 2px 24px rgba(232,200,114,.18); }
 h1 { background: linear-gradient(180deg, #fff3cf, #c79a4a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 4px 24px rgba(200,150,60,.25)); }

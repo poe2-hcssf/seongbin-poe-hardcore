@@ -11,6 +11,9 @@ Apple 제품 상세 페이지처럼 만든 빌드 소개 페이지입니다. 영
 `css/poe.css`가 게임 UI 이미지(`assets/ui/`: 아이템 제목줄·구분선·패시브 노드 프레임·장비창·장식 프레임)로 PoE2 느낌을 냅니다. 카드·가로 스크롤은 게임 아이템 툴팁 모양(등급색 normal/magic/rare/unique/gem/currency), `equip` 섹션은 장비창 슬롯을 하나씩 밝히며 툴팁을 보여 줍니다.
 공식 사이트의 로고·머리글은 쓰지 않았고, 푸터에 비공식 팬 콘텐츠 문구를 둡니다. 게임 UI 이미지의 권리는 Grinding Gear Games에 있습니다.
 
+## 글꼴
+영어는 Fontin(게임과 같은 글꼴, `assets/fonts/`), 한글은 Noto Serif KR(구글 폰트). 내 맥에 설치돼 있으면 설치된 글꼴을 먼저 씁니다.
+
 ## 섹션 패턴 (js/data.js의 type)
 일반: `hero` `marquee`(두 줄 키워드가 반대로 흐름) `statband`(숫자 카운트업) `bars`(막대 차오름) `cards`(4방향 등장) `bento`(크기 다른 타일) `text` `specs` `ending`
 고정(화면에 붙잡고 스크롤로 연출): `equip`(장비창) `steps` `feature`(왼쪽 목록+오른쪽 화면) `timeline`(선이 그려짐) `wordlight`(단어가 하나씩 켜짐) `hscroll`(세로→가로 이동) `zoomhero`(작은 상자가 전체로 확대) `compare`(닦아 내는 전후 비교)
