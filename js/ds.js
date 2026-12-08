@@ -70,6 +70,34 @@
   const play = () => document.querySelectorAll(".mbox").forEach((b) => { b.classList.remove("go"); void b.offsetWidth; setTimeout(() => b.classList.add("go"), 30); });
   document.getElementById("play-motion").onclick = play; setTimeout(play, 400);
 
+
+  /* 에셋 라이브러리: assets/poe2/index.json 을 읽어 검색·분류로 보여 준다 */
+  (async function () {
+    const grid = document.getElementById("as-grid"); if (!grid) return;
+    let IDX; try { IDX = await (await fetch("../assets/poe2/index.json")).json(); } catch (e) { document.getElementById("as-status").textContent = "에셋 색인을 불러오지 못했습니다(assets/poe2/index.json)."; return; }
+    const NAMES = { "skill-gems": "스킬 젬", "support-gems": "보조 젬", "spirit-gems": "정신력 젬", "lineage-gems": "혈통 젬", uniques: "고유 아이템", bases: "장비 베이스", currency: "화폐", augments: "증강물", "boss-cards": "보스 카드", monsters: "고유 몬스터", "class-art": "클래스 일러스트", classes: "클래스", ascendancy: "전직 패시브", passives: "패시브 노드", areas: "지역", "npc-faces": "NPC 얼굴", "quest-rewards": "퀘스트 보상", "quest-items": "퀘스트 아이템", "ui-icons": "UI 아이콘", "ui-frames": "UI 프레임", waystones: "경로석" };
+    document.getElementById("as-count").textContent = IDX.count.toLocaleString("ko-KR") + "장";
+    const cats = Object.keys(IDX.cats); let cat = "all", shown = 0; const PAGE = 120; let list = [];
+    const chips = document.getElementById("as-chips"), q = document.getElementById("as-q"), more = document.getElementById("as-more");
+    chips.innerHTML = `<button class="chip on" data-c="all">전체</button>` + cats.map((c) => `<button class="chip" data-c="${c}">${NAMES[c] || c} ${IDX.cats[c].length.toLocaleString("ko-KR")}</button>`).join("");
+    const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+    const norm = (s) => s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+    function build() {
+      const s = norm(q.value.trim()); list = [];
+      for (const c of cats) { if (cat !== "all" && c !== cat) continue; for (const it of IDX.cats[c]) if (!s || norm(it[0]).includes(s)) list.push([c, it]); }
+      shown = 0; grid.innerHTML = ""; draw();
+    }
+    function draw() {
+      const part = list.slice(shown, shown + PAGE); shown += part.length;
+      grid.insertAdjacentHTML("beforeend", part.map(([c, it]) => `<div class="as-item" data-p="assets/poe2/${esc(it[1])}" title="${esc(it[0])} · ${it[2]}×${it[3]}"><div><img loading="lazy" src="../assets/poe2/${enc(it[1])}" alt=""></div><span>${esc(it[0].split("/").pop())}</span></div>`).join(""));
+      document.getElementById("as-status").textContent = `${list.length.toLocaleString("ko-KR")}장 중 ${shown.toLocaleString("ko-KR")}장 표시`; more.hidden = shown >= list.length;
+    }
+    chips.onclick = (e) => { const b = e.target.closest(".chip"); if (!b) return; cat = b.dataset.c; chips.querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b)); build(); };
+    let t; q.oninput = () => { clearTimeout(t); t = setTimeout(build, 150); }; more.onclick = draw;
+    grid.onclick = (e) => { const it = e.target.closest(".as-item"); if (!it) return; navigator.clipboard?.writeText(it.dataset.p); it.style.borderColor = "var(--gold)"; setTimeout(() => (it.style.borderColor = ""), 700); };
+    build();
+  })();
+
   /* 목차 + 스크롤 위치 표시 */
   const secs = [...document.querySelectorAll("[data-toc]")];
   const toc = document.getElementById("toc");
