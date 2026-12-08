@@ -11,5 +11,5 @@
  */
 window.VIDEOS = [
   { slug: "example-build", title: "예시 빌드 상세 페이지", date: "2026-12-08", tags: ["예시"], thumb: "", length: "", desc: "연출 패턴 15종을 한눈에 보는 예시 페이지" },
-  { slug: "duelist-campaign-skill-combo", title: "듀얼리스트 캠페인 스킬 콤보", date: "2026-12-07", tags: ["듀얼리스트", "캠페인"], thumb: "", length: "11:02", desc: "보스를 녹이는 국민 스킬 콤보 순서와 이유", status: "draft" }
+  { slug: "duelist-campaign-skill-combo", title: "듀얼리스트 캠페인 스킬 콤보", date: "2026-12-07", tags: ["듀얼리스트", "캠페인", "스킬 콤보"], thumb: "", length: "11:02", desc: "보스를 녹이는 국민 스킬 콤보 순서와 이유, 이동 속도 페널티 93% 감소" }
 ];

@@ -154,3 +154,14 @@ h3 { font-family: var(--serif); }
 @media (max-width: 800px) { .equip .pin-sticky { flex-direction: column; } .eq-panel { height: 38vh; } .eq-stack { min-height: 300px; } .tip.dbl .tip-h { height: 70px; } }
 .tip-h .hm b { word-break: keep-all; font-size: clamp(16px, 1.7vw, 22px); text-align: center; }
 .tip-h .hm span { font-size: clamp(14px, 1.4vw, 18px); }
+
+/* 프레임 없는 아이콘(스킬·아이템 아이콘용). 패시브 노드 프레임은 패시브·전직 노드에만 쓴다 */
+.node.f-none { width: 104px; height: 104px; }
+.node.f-none::after { display: none; }
+.node.f-none img, .node.f-none .ph-i { width: 100%; height: 100%; border-radius: var(--r-sm); object-fit: contain; background: #0a0806; box-shadow: 0 0 0 1px #5a4a2a, 0 6px 18px rgba(0,0,0,.6); }
+
+/* UI 캡처(툴팁)는 잘리지 않게 전체를 보여 준다 */
+.ft-panel { background: #0a0806; }
+.ft-img { object-fit: contain; padding: 14px; box-sizing: border-box; }
+.ft-img.ph { object-fit: cover; padding: 0; }
+.bar-head b { white-space: nowrap; margin-left: 16px; }
