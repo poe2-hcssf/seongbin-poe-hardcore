@@ -184,3 +184,10 @@ body.rec .progress { display: none; }
 
 .nav-links .ds-link { margin-left: 10px; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--gold2); }
 .nav-links .ds-link:hover { color: var(--gold); border-color: var(--gold2); }
+
+/* 상단바: 글자는 줄바꿈 없이, 링크가 많으면 가로로 밀어서 본다 */
+.nav-title { white-space: nowrap; }
+.nav-links { overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-width: 0; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { flex: none; }
+@media (max-width: 800px) { .nav { padding: 0 14px; gap: 14px; } .nav-title { font-size: 14px; } .nav-links { gap: 18px; } }

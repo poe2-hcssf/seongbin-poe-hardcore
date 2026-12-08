@@ -11,6 +11,7 @@
   let speed = +q.get("speed") || 1, mode = q.get("mode") === "continuous" ? "continuous" : "chapters";
   let running = false, token = 0;
   sel.value = mode; rng.value = speed; out.textContent = speed.toFixed(1) + "×";
+  if (q.get("hud") !== "1") hud.classList.add("hidden"); // 방문자에겐 녹화 컨트롤을 숨김 (?hud=1 이거나 H 키로 표시)
   if (q.get("autoplay") === "1") document.body.classList.add("nonav"); // 자동 녹화는 상단바 없이 시작
   if (q.get("rec") === "1") { hud.classList.add("hidden"); document.body.classList.add("rec"); }
 
